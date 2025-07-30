@@ -30,11 +30,11 @@ DATASET=ultramedical
 
 -----
 
-## 🚀 1. Model Training
+### 🚀 1. Model Training
 
 Use the following command to train a text classification model.
 
-### Usage
+#### Usage
 
 ```bash
 torchrun --nproc_per_node=$NUM_GPUS train_singletask.py \
@@ -52,7 +52,7 @@ torchrun --nproc_per_node=$NUM_GPUS train_singletask.py \
     --num_workers 16
 ```
 
-### Argument Descriptions
+#### Argument Descriptions
 
   - `--pretrained_model_name_or_path`: Path to a pretrained model (e.g., a local folder containing a `BioMedBERT` model).
   - `--data_folder`: Path to the folder containing your training and validation data (e.g., `train.jsonl`, `val.jsonl`).
@@ -69,11 +69,11 @@ torchrun --nproc_per_node=$NUM_GPUS train_singletask.py \
 
 -----
 
-## 💡 2. Inference
+### 💡 2. Inference
 
 Perform inference on new data using a trained model.
 
-### Usage
+#### Usage
 
 ```bash
 torchrun --nproc_per_node=$NUM_GPUS infer_scale.py \
@@ -86,7 +86,7 @@ torchrun --nproc_per_node=$NUM_GPUS infer_scale.py \
     --label_names 1 2 3 4 5
 ```
 
-### Argument Descriptions
+#### Argument Descriptions
 
   - `--model_path`: Path to the trained classification model (i.e., the `output_classifier_path` from the training step).
   - `--data_path`: Path to the data file you want to perform inference on (e.g., `huatuo.jsonl`).
